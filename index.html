@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un ramo para ti 💐</title>
+
+
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+
+    <div class="background">
+        <div class="stars"></div>
+        <div class="particles"></div>
+    </div>
+
+    <main class="scene">
+
+        <!-- Mensajes permanentes -->
+        <section class="flower-messages" aria-label="Mensajes del ramo">
+
+            <article class="message message-card rose-message" data-message="roses">
+                <span class="message-flower">🌹</span>
+                <p>
+                    Rosas rojas para recordarte que hay sentimientos que florecen incluso en silencio.
+                </p>
+            </article>
+
+            <article class="message message-card lily-message" data-message="lilies">
+                <span class="message-flower">🤍</span>
+                <p>
+                    Lirios para mi delirio.
+                </p>
+            </article>
+
+            <article class="message message-card tulip-message" data-message="tulips">
+                <span class="message-flower">🌷</span>
+                <p>
+                    Tulipanes para los planes que me gustaría compartir contigo.
+                </p>
+            </article>
+
+            <article class="message message-card gerbera-message" data-message="gerberas">
+                <span class="message-flower">🌼</span>
+                <p>
+                    Gerberas para los días que logras volver más alegres sin siquiera intentarlo.
+                </p>
+            </article>
+
+            <article class="message message-card cloud-message" data-message="clouds">
+                <span class="message-flower">☁️</span>
+                <p>
+                    Flores de nube para guardar todos esos momentos bonitos que parecen pequeños,
+                    pero llenan el corazón.
+                </p>
+            </article>
+
+        </section>
+
+        <section class="bouquet-container">
+
+            <svg id="bouquet" viewBox="0 0 1000 1200" xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+
+                    <!-- Rosa reutilizable -->
+                    <symbol id="roseSymbol" viewBox="-80 -80 160 160">
+
+                        <circle cx="0" cy="0" r="58" class="rose-shadow" />
+
+                        <path class="rose-petal outer-petal" d="
+                        M 0 -10
+                        C -35 -55, -70 -35, -55 -5
+                        C -42 24, -10 18, 0 -10
+                    " />
+
+                        <path class="rose-petal outer-petal" d="
+                        M 8 -14
+                        C 22 -65, 70 -60, 68 -20
+                        C 65 18, 28 18, 8 -14
+                    " />
+
+                        <path class="rose-petal outer-petal" d="
+                        M 18 0
+                        C 65 -5, 78 42, 42 58
+                        C 10 72, 4 28, 18 0
+                    " />
+
+                        <path class="rose-petal outer-petal" d="
+                        M -8 12
+                        C -25 65, -72 52, -63 15
+                        C -55 -18, -18 -12, -8 12
+                    " />
+
+                        <path class="rose-petal middle-petal" d="
+                        M -5 -8
+                        C -28 -42, -8 -62, 20 -40
+                        C 45 -20, 18 2, -5 -8
+                    " />
+
+                        <path class="rose-petal middle-petal" d="
+                        M 10 -2
+                        C 48 -22, 66 8, 42 34
+                        C 18 60, 2 25, 10 -2
+                    " />
+
+                        <path class="rose-petal middle-petal" d="
+                        M -6 8
+                        C -44 30, -60 -5, -34 -28
+                        C -10 -50, 8 -16, -6 8
+                    " />
+
+                        <path class="rose-petal inner-petal" d="
+                        M -4 -4
+                        C -16 -28, 18 -38, 28 -14
+                        C 36 7, 8 12, -4 -4
+                    " />
+
+                        <path class="rose-petal inner-petal" d="
+                        M 5 2
+                        C 26 -8, 34 18, 15 28
+                        C -4 38, -10 12, 5 2
+                    " />
+
+                        <path class="rose-petal inner-petal" d="
+                        M -4 6
+                        C -28 18, -34 -10, -13 -22
+                        C 5 -32, 12 -6, -4 6
+                    " />
+
+                        <path class="rose-core" d="
+                        M -8 -2
+                        C -4 -15, 16 -15, 18 -2
+                        C 21 14, 0 20, -10 9
+                        C -18 0, -12 -9, -2 -8
+                    " />
+
+                    </symbol>
+
+                    <!-- Lirio reutilizable -->
+                    <symbol id="lilySymbol" viewBox="-75 -75 150 150">
+
+                        <path class="lily-petal" d="
+                        M 0 0
+                        C -18 -50, -5 -70, 0 -72
+                        C 8 -62, 20 -35, 0 0
+                    " />
+
+                        <path class="lily-petal" d="
+                        M 0 0
+                        C 34 -42, 58 -42, 65 -36
+                        C 52 -20, 28 -2, 0 0
+                    " />
+
+                        <path class="lily-petal" d="
+                        M 0 0
+                        C 48 15, 52 43, 44 55
+                        C 25 42, 10 22, 0 0
+                    " />
+
+                        <path class="lily-petal" d="
+                        M 0 0
+                        C -8 50, -35 65, -46 58
+                        C -38 34, -18 10, 0 0
+                    " />
+
+                        <path class="lily-petal" d="
+                        M 0 0
+                        C -48 8, -65 -18, -60 -30
+                        C -36 -27, -12 -12, 0 0
+                    " />
+
+                        <path class="lily-petal lily-petal-light" d="
+                        M 0 0
+                        C -18 -22, 10 -45, 32 -35
+                        C 22 -18, 12 -6, 0 0
+                    " />
+
+                        <line x1="0" y1="5" x2="0" y2="-34" class="lily-stamen" />
+                        <line x1="0" y1="5" x2="20" y2="-22" class="lily-stamen" />
+                        <line x1="0" y1="5" x2="-20" y2="-22" class="lily-stamen" />
+
+                        <circle cx="0" cy="-36" r="4" class="lily-anther" />
+                        <circle cx="22" cy="-24" r="4" class="lily-anther" />
+                        <circle cx="-22" cy="-24" r="4" class="lily-anther" />
+
+                    </symbol>
+
+                    <!-- Tulipán reutilizable -->
+                    <symbol id="tulipSymbol" viewBox="-60 -70 120 140">
+
+                        <path class="tulip-leaf" d="
+                        M -8 55
+                        C -45 35, -50 0, -20 -5
+                        C -12 18, -6 38, -8 55
+                    " />
+
+                        <path class="tulip-leaf" d="
+                        M 8 55
+                        C 45 32, 50 2, 22 -4
+                        C 12 18, 7 38, 8 55
+                    " />
+
+                        <path class="tulip-petal tulip-back" d="
+                        M 0 28
+                        C -34 8, -30 -44, -5 -52
+                        C 0 -34, 4 -2, 0 28
+                    " />
+
+                        <path class="tulip-petal tulip-back" d="
+                        M 0 28
+                        C 34 8, 30 -44, 5 -52
+                        C 0 -34, -4 -2, 0 28
+                    " />
+
+                        <path class="tulip-petal tulip-front" d="
+                        M 0 34
+                        C -25 12, -16 -34, 0 -50
+                        C 18 -32, 25 12, 0 34
+                    " />
+
+                    </symbol>
+
+                    <!-- Gerbera reutilizable -->
+                    <symbol id="gerberaSymbol" viewBox="-75 -75 150 150">
+
+                        <g class="gerbera-petal-ring">
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(30)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(60)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(90)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(120)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(150)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(180)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(210)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(240)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(270)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(300)" />
+                            <ellipse cx="0" cy="-45" rx="10" ry="30" class="gerbera-petal" transform="rotate(330)" />
+                        </g>
+
+                        <circle cx="0" cy="0" r="24" class="gerbera-center" />
+                        <circle cx="0" cy="0" r="13" class="gerbera-core" />
+
+                    </symbol>
+
+                    <!-- Flor de nube reutilizable -->
+                    <symbol id="cloudFlowerSymbol" viewBox="-35 -35 70 70">
+
+                        <circle cx="0" cy="-12" r="9" class="cloud-petal" />
+                        <circle cx="12" cy="0" r="9" class="cloud-petal" />
+                        <circle cx="0" cy="12" r="9" class="cloud-petal" />
+                        <circle cx="-12" cy="0" r="9" class="cloud-petal" />
+                        <circle cx="0" cy="0" r="6" class="cloud-center" />
+
+                    </symbol>
+
+                </defs>
+
+                <!-- Brillo del ramo -->
+                <g id="glow-layer">
+                    <ellipse cx="500" cy="620" rx="280" ry="240" class="bouquet-glow" />
+                </g>
+
+                <!-- Envoltura del ramo -->
+                <g id="wrap-layer">
+                    <path class="bouquet-wrap" d="
+        M 365 720
+        C 425 780, 575 780, 635 720
+        L 565 990
+        L 435 990
+        Z
+    " />
+                </g>
+
+                <!-- Tallos -->
+                <g id="stem-layer">
+
+                    <path class="stem rose-stem" d="M 500 940 C 490 760, 500 620, 500 470" />
+                    <path class="stem rose-stem" d="M 500 940 C 470 780, 455 650, 435 535" />
+                    <path class="stem rose-stem" d="M 500 940 C 530 780, 545 650, 565 535" />
+
+                    <path class="stem" d="M 500 940 C 455 760, 440 620, 410 405" />
+                    <path class="stem" d="M 500 940 C 540 760, 560 620, 590 410" />
+
+                    <path class="stem" d="M 500 940 C 425 790, 360 705, 315 585" />
+                    <path class="stem" d="M 500 940 C 570 790, 640 705, 685 585" />
+                    <path class="stem" d="M 500 940 C 495 800, 500 725, 500 660" />
+
+                    <path class="stem" d="M 500 940 C 465 800, 430 720, 365 665" />
+                    <path class="stem" d="M 500 940 C 535 800, 585 720, 635 665" />
+
+                </g>
+
+                <!-- Cinta del ramo -->
+                <g id="ribbon-layer">
+                    <path class="ribbon" d="
+        M 395 820
+        C 460 850, 540 850, 605 820
+        C 555 875, 445 875, 395 820
+    " />
+                </g>
+
+                <!-- Flores de nube -->
+                <g id="cloud-layer">
+
+                    <g transform="translate(305 500) scale(0.55)">
+                        <use href="#cloudFlowerSymbol" x="-35" y="-35" width="70" height="70" />
+                    </g>
+
+                    <g transform="translate(355 465) scale(0.5)">
+                        <use href="#cloudFlowerSymbol" x="-35" y="-35" width="70" height="70" />
+                    </g>
+
+                    <g transform="translate(650 470) scale(0.5)">
+                        <use href="#cloudFlowerSymbol" x="-35" y="-35" width="70" height="70" />
+                    </g>
+
+                    <g transform="translate(705 510) scale(0.55)">
+                        <use href="#cloudFlowerSymbol" x="-35" y="-35" width="70" height="70" />
+                    </g>
+
+                    <g transform="translate(295 675) scale(0.5)">
+                        <use href="#cloudFlowerSymbol" x="-35" y="-35" width="70" height="70" />
+                    </g>
+
+                    <g transform="translate(710 675) scale(0.5)">
+                        <use href="#cloudFlowerSymbol" x="-35" y="-35" width="70" height="70" />
+                    </g>
+
+                    <g transform="translate(445 720) scale(0.45)">
+                        <use href="#cloudFlowerSymbol" x="-35" y="-35" width="70" height="70" />
+                    </g>
+
+                    <g transform="translate(560 720) scale(0.45)">
+                        <use href="#cloudFlowerSymbol" x="-35" y="-35" width="70" height="70" />
+                    </g>
+
+                </g>
+
+                <!-- Tulipanes -->
+                <g id="tulip-layer">
+
+                    <g transform="translate(315 585) rotate(-18) scale(0.85)">
+                        <use href="#tulipSymbol" x="-60" y="-70" width="120" height="140" />
+                    </g>
+
+                    <g transform="translate(685 585) rotate(18) scale(0.85)">
+                        <use href="#tulipSymbol" x="-60" y="-70" width="120" height="140" />
+                    </g>
+
+                    <g transform="translate(500 660) scale(0.72)">
+                        <use href="#tulipSymbol" x="-60" y="-70" width="120" height="140" />
+                    </g>
+
+                </g>
+
+                <!-- Gerberas -->
+                <g id="gerbera-layer">
+
+                    <g transform="translate(365 665) rotate(-10) scale(0.8)">
+                        <use href="#gerberaSymbol" x="-75" y="-75" width="150" height="150" />
+                    </g>
+
+                    <g transform="translate(635 665) rotate(10) scale(0.8)">
+                        <use href="#gerberaSymbol" x="-75" y="-75" width="150" height="150" />
+                    </g>
+
+                </g>
+
+                <!-- Lirios -->
+                <g id="lily-layer">
+
+                    <g transform="translate(410 405) rotate(-18) scale(0.9)">
+                        <use href="#lilySymbol" x="-75" y="-75" width="150" height="150" />
+                    </g>
+
+                    <g transform="translate(590 410) rotate(16) scale(0.9)">
+                        <use href="#lilySymbol" x="-75" y="-75" width="150" height="150" />
+                    </g>
+
+                </g>
+
+                <!-- Rosas -->
+                <g id="rose-layer">
+
+                    <g transform="translate(500 470) scale(0.95)">
+                        <use href="#roseSymbol" x="-80" y="-80" width="160" height="160" />
+                    </g>
+
+                    <g transform="translate(435 535) rotate(-18) scale(0.75)">
+                        <use href="#roseSymbol" x="-80" y="-80" width="160" height="160" />
+                    </g>
+
+                    <g transform="translate(565 535) rotate(18) scale(0.75)">
+                        <use href="#roseSymbol" x="-80" y="-80" width="160" height="160" />
+                    </g>
+
+                </g>
+
+                <!-- Destellos -->
+                <g id="sparkle-layer">
+
+                    <circle cx="330" cy="420" r="2.5" class="sparkle" />
+                    <circle cx="680" cy="430" r="2" class="sparkle" />
+                    <circle cx="395" cy="575" r="2" class="sparkle" />
+                    <circle cx="605" cy="575" r="2.5" class="sparkle" />
+                    <circle cx="500" cy="350" r="2" class="sparkle" />
+
+                </g>
+
+            </svg>
+
+        </section>
+
+        <section class="final-message hidden">
+
+            <h1>
+                No encontré una sola flor que pudiera decir todo lo que quería.
+            </h1>
+
+            <p>
+                Por eso te hice un ramo entero. 💐❤️
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

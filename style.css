@@ -1,0 +1,702 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+html,
+body {
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    overflow: hidden;
+    font-family: "Georgia", "Times New Roman", serif;
+    background: #080b16;
+    color: #fff;
+    cursor: default;
+}
+
+/* =========================
+FONDO
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(142, 55, 95, 0.36), transparent 34%),
+        radial-gradient(circle at 20% 80%, rgba(70, 35, 95, 0.35), transparent 30%),
+        linear-gradient(180deg, #050713 0%, #0b1024 55%, #130917 100%);
+}
+
+.stars,
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.stars::before,
+.stars::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+    background-size: 90px 90px, 140px 140px;
+    background-position: 0 0, 30px 60px;
+    opacity: 0.45;
+}
+
+.particles::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    left: 50%;
+    top: 28%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(255, 150, 190, 0.28), transparent 70%);
+    filter: blur(22px);
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* =========================
+ESCENA
+========================= */
+
+.scene {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bouquet-container {
+    width: min(105vw, 900px);
+    height: min(96vh, 980px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#bouquet {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 24px 50px rgba(0, 0, 0, 0.48));
+    transform: translateY(30px) scale(1.08);
+}
+
+/* =========================
+MENSAJES PERMANENTES
+========================= */
+
+.flower-messages {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+}
+
+.message-card {
+    --x: 0;
+    position: absolute;
+    width: min(28vw, 330px);
+    min-height: 94px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 210, 225, 0.22);
+    border-radius: 22px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)),
+        rgba(15, 12, 28, 0.34);
+    backdrop-filter: blur(12px);
+    color: #ffe8f0;
+    box-shadow:
+        0 0 28px rgba(255, 95, 150, 0.08),
+        inset 0 0 18px rgba(255, 255, 255, 0.025);
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate(var(--x), 18px) scale(0.96);
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease,
+        filter 0.9s ease,
+        border-color 0.9s ease,
+        box-shadow 0.9s ease,
+        background 0.9s ease;
+}
+
+.message-card p {
+    font-size: clamp(0.82rem, 1.15vw, 1rem);
+    line-height: 1.45;
+}
+
+.message-flower {
+    flex: 0 0 auto;
+    font-size: 1.35rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 8px rgba(255, 190, 210, 0.45));
+}
+
+.message-card.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(var(--x), 0) scale(1.03);
+    border-color: rgba(255, 218, 230, 0.55);
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04)),
+        rgba(30, 16, 38, 0.62);
+    box-shadow:
+        0 0 34px rgba(255, 105, 165, 0.24),
+        inset 0 0 22px rgba(255, 255, 255, 0.04);
+}
+
+.message-card.is-past {
+    opacity: 0.78;
+    filter: blur(0);
+    transform: translate(var(--x), 0) scale(1);
+    border-color: rgba(255, 210, 225, 0.32);
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+        rgba(15, 12, 28, 0.42);
+    box-shadow:
+        0 0 24px rgba(255, 95, 150, 0.10),
+        inset 0 0 18px rgba(255, 255, 255, 0.025);
+}
+
+/* Posiciones de las tarjetas */
+
+.lily-message {
+    left: clamp(24px, 5vw, 90px);
+    top: 15%;
+}
+
+.rose-message {
+    right: clamp(24px, 5vw, 90px);
+    top: 15%;
+}
+
+.tulip-message {
+    left: clamp(24px, 5vw, 90px);
+    bottom: 22%;
+}
+
+.gerbera-message {
+    right: clamp(24px, 5vw, 90px);
+    bottom: 22%;
+}
+
+.cloud-message {
+    --x: -50%;
+    left: 50%;
+    top: 5%;
+    bottom: auto;
+    width: min(42vw, 540px);
+    min-height: auto;
+}
+
+/* =========================
+UTILIDADES
+========================= */
+
+.hidden {
+    display: none;
+}
+
+/* =========================
+RAMO GENERAL
+========================= */
+
+.bouquet-glow {
+    fill: rgba(255, 80, 140, 0.10);
+    filter: blur(35px);
+}
+
+.stem {
+    fill: none;
+    stroke: #67b874;
+    stroke-width: 6.3;
+    stroke-linecap: round;
+    opacity: 0.86;
+    filter: drop-shadow(0 0 4px rgba(120, 255, 150, 0.20));
+}
+
+.rose-stem {
+    stroke: #73bd7d;
+    stroke-width: 6.8;
+    opacity: 0.9;
+}
+
+.bouquet-wrap {
+    fill: rgba(255, 220, 228, 0.16);
+    stroke: rgba(255, 235, 240, 0.32);
+    stroke-width: 2;
+}
+
+.ribbon {
+    fill: rgba(190, 30, 72, 0.75);
+    stroke: rgba(255, 180, 198, 0.45);
+    stroke-width: 2;
+}
+
+/* =========================
+ROSAS
+========================= */
+
+.rose-shadow {
+    fill: rgba(255, 30, 90, 0.08);
+    filter: blur(8px);
+}
+
+.rose-petal {
+    stroke: rgba(255, 190, 205, 0.9);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(255, 35, 90, 0.35));
+}
+
+.outer-petal {
+    fill: #a80f2d;
+}
+
+.middle-petal {
+    fill: #cf1f46;
+}
+
+.inner-petal {
+    fill: #ec3b62;
+}
+
+.rose-core {
+    fill: #78071d;
+    stroke: #ffc0ce;
+    stroke-width: 1;
+    filter: drop-shadow(0 0 9px rgba(255, 80, 130, 0.55));
+}
+
+/* =========================
+LIRIOS
+========================= */
+
+.lily-petal {
+    fill: #fff2f4;
+    stroke: rgba(255, 197, 210, 0.95);
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 7px rgba(255, 230, 238, 0.38));
+}
+
+.lily-petal-light {
+    fill: #fffafa;
+}
+
+.lily-stamen {
+    stroke: #f3c34d;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.lily-anther {
+    fill: #d98a24;
+    filter: drop-shadow(0 0 5px rgba(255, 194, 72, 0.5));
+}
+
+/* =========================
+TULIPANES
+========================= */
+
+.tulip-petal {
+    stroke: rgba(255, 190, 205, 0.9);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 7px rgba(255, 80, 130, 0.28));
+}
+
+.tulip-back {
+    fill: #c51f45;
+}
+
+.tulip-front {
+    fill: #ef466d;
+}
+
+.tulip-leaf {
+    fill: #3f8f55;
+    stroke: rgba(190, 255, 205, 0.35);
+    stroke-width: 1.2;
+}
+
+/* =========================
+GERBERAS
+========================= */
+
+.gerbera-petal {
+    fill: #ff8fa3;
+    stroke: rgba(255, 220, 228, 0.85);
+    stroke-width: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 140, 160, 0.25));
+}
+
+.gerbera-center {
+    fill: #6b341c;
+    stroke: rgba(255, 211, 148, 0.8);
+    stroke-width: 1.2;
+}
+
+.gerbera-core {
+    fill: #f6c35b;
+    filter: drop-shadow(0 0 6px rgba(255, 210, 110, 0.5));
+}
+
+/* =========================
+FLORES DE NUBE
+========================= */
+
+.cloud-petal {
+    fill: #fff8fb;
+    stroke: rgba(255, 218, 228, 0.85);
+    stroke-width: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 240, 245, 0.5));
+}
+
+.cloud-center {
+    fill: #ffe1ea;
+}
+
+/* =========================
+DESTELLOS
+========================= */
+
+.sparkle {
+    fill: #fff7fb;
+    filter: drop-shadow(0 0 8px rgba(255, 220, 235, 0.9));
+    animation: sparklePulse 2.8s ease-in-out infinite;
+}
+
+.sparkle:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.sparkle:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.sparkle:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+.sparkle:nth-child(5) {
+    animation-delay: 2s;
+}
+
+/* =========================
+MENSAJE FINAL
+========================= */
+
+.final-message {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(54vw, 660px);
+    text-align: center;
+    padding: 24px;
+    border-radius: 28px;
+    background: rgba(12, 10, 24, 0.58);
+    border: 1px solid rgba(255, 220, 230, 0.28);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 42px rgba(255, 80, 140, 0.18);
+    z-index: 12;
+}
+
+.final-message h1 {
+    font-size: clamp(1.2rem, 2.2vw, 1.85rem);
+    font-weight: 500;
+    color: #fff2f6;
+    margin-bottom: 12px;
+}
+
+.final-message p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: #ffc8d8;
+}
+
+.final-message.is-visible {
+    display: block;
+    animation: finalIn 1.4s ease both;
+}
+
+/* =========================
+ANIMACIÓN POR CAPAS
+========================= */
+
+#glow-layer,
+#wrap-layer,
+#ribbon-layer,
+#cloud-layer,
+#tulip-layer,
+#gerbera-layer,
+#lily-layer,
+#rose-layer,
+#sparkle-layer {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translateY(35px) scale(0.88);
+    filter: blur(6px);
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease,
+        filter 1.2s ease;
+}
+
+#stem-layer {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+#stem-layer.show-layer {
+    opacity: 1;
+}
+
+#glow-layer.show-layer,
+#wrap-layer.show-layer,
+#ribbon-layer.show-layer,
+#cloud-layer.show-layer,
+#tulip-layer.show-layer,
+#gerbera-layer.show-layer,
+#lily-layer.show-layer,
+#rose-layer.show-layer,
+#sparkle-layer.show-layer {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+#rose-layer.show-layer,
+#lily-layer.show-layer,
+#tulip-layer.show-layer,
+#gerbera-layer.show-layer,
+#cloud-layer.show-layer {
+    animation: bouquetSway 5s ease-in-out infinite;
+}
+
+#wrap-layer.show-layer {
+    transition-delay: 0.2s;
+}
+
+#ribbon-layer.show-layer {
+    transition-delay: 0.25s;
+}
+
+/* =========================
+ANIMACIONES
+========================= */
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: translateX(-50%) scale(1.15);
+    }
+
+
+}
+
+@keyframes sparklePulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+
+
+}
+
+@keyframes finalIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(24px) scale(0.96);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+        filter: blur(0);
+    }
+
+
+}
+
+@keyframes finalInMobile {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+
+
+}
+
+@keyframes bouquetSway {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-0.6deg);
+    }
+
+    50% {
+        transform: translateY(-4px) rotate(0.6deg);
+    }
+
+
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+    body {
+        overflow-y: auto;
+    }
+
+    .scene {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 18px 0 32px;
+        gap: 14px;
+    }
+
+    .bouquet-container {
+        order: 1;
+        width: 118vw;
+        height: 68vh;
+        min-height: 520px;
+        margin-top: 0;
+    }
+
+    #bouquet {
+        transform: translateY(0) scale(1.02);
+    }
+
+    .flower-messages {
+        order: 2;
+        position: relative;
+        inset: auto;
+        z-index: 8;
+        width: min(92vw, 520px);
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 0;
+    }
+
+    .message-card {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        width: 100%;
+        min-height: auto;
+        --x: 0;
+    }
+
+    .cloud-message {
+        left: auto;
+        top: auto;
+        bottom: auto;
+        width: 100%;
+        --x: 0;
+    }
+
+    .final-message {
+        order: 3;
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        transform: none;
+        width: min(92vw, 520px);
+        align-self: center;
+        margin: 8px auto 0;
+        padding: 18px;
+    }
+
+    .final-message.is-visible {
+        display: block;
+        animation: finalInMobile 1.2s ease both;
+    }
+
+
+}
+
+@media (max-width: 600px) {
+    .bouquet-container {
+        width: 118vw;
+        height: 68vh;
+        min-height: 500px;
+    }
+
+    .message-card {
+        padding: 14px 16px;
+        border-radius: 20px;
+    }
+
+    .message-card p {
+        font-size: 0.9rem;
+    }
+
+    .message-flower {
+        font-size: 1.25rem;
+    }
+
+    .final-message h1 {
+        font-size: 1.1rem;
+    }
+
+    .final-message p {
+        font-size: 0.98rem;
+    }
+
+
+}
